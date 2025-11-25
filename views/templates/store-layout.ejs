@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= store.name %> - OOA Lifestyle Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../organisms/header', { stores: stores }) %>
+    
+    <main class="main-content">
+        <%- body %>
+    </main>
+    
+    <%- include('../organisms/footer') %>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

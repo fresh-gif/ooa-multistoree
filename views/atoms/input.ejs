@@ -1,0 +1,11 @@
+<div class="form-group">
+    <% if (typeof label !== 'undefined') { %>
+        <label class="form-label"><%= label %></label>
+    <% } %>
+    <input type="<%= typeof type !== 'undefined' ? type : 'text' %>" 
+           class="form-input <%= typeof cls !== 'undefined' ? cls : '' %>"
+           name="<%= typeof name !== 'undefined' ? name : '' %>"
+           placeholder="<%= typeof placeholder !== 'undefined' ? placeholder : '' %>"
+           value="<%= typeof value !== 'undefined' ? value : '' %>"
+           <% if (typeof required !== 'undefined' && required) { %>required<% } %>>
+</div>

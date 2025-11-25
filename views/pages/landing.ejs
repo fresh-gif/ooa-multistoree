@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOA Lifestyle Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../organisms/header', { stores: stores }) %>
+    
+    <!-- Hero Section with Background Image -->
+    <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/images/luxury-lifestyle-minimalist-bright.jpg'); background-size: cover; background-position: center;">
+        <div class="hero-content">
+            <h1 class="hero-title">OOA Lifestyle Hub</h1>
+            <p class="hero-subtitle">A curated collection of premium dining, beauty, creative, and fashion experiences.</p>
+        </div>
+    </section>
+
+    <!-- Featured Stores Section -->
+    <section class="stores-grid section-padding">
+        <div class="container">
+            <h2 class="section-title">Our Premium Experiences</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Restaurant -->
+                <div class="store-card">
+                    <div class="store-image">
+                        <img src="/images/restaurant-interior-luxury.jpg" alt="Restaurant" class="object-cover w-full h-full">
+                    </div>
+                    <div class="store-content">
+                        <h3 class="store-name">Restaurant</h3>
+                        <p class="store-description">Experience the finest Nigerian traditional cuisine and international flavors.</p>
+                        <a href="/restaurant" class="btn primary w-full text-center">Dine With Us</a>
+                    </div>
+                </div>
+                
+                <!-- Beauty & Spa -->
+                <div class="store-card">
+                    <div class="store-image">
+                        <img src="/images/luxury-spa-treatment-room-massage-aesthetic.jpg" alt="Beauty & Spa" class="object-cover w-full h-full">
+                    </div>
+                    <div class="store-content">
+                        <h3 class="store-name">Beauty & Spa</h3>
+                        <p class="store-description">Rejuvenate your mind, body, and soul with our premium treatments.</p>
+                        <a href="/beauty" class="btn primary w-full text-center">Pamper Yourself</a>
+                    </div>
+                </div>
+                
+                <!-- Studio -->
+                <div class="store-card">
+                    <div class="store-image">
+                        <img src="/images/creative-studio-workspace-photography-lighting.jpg" alt="Creative Studio" class="object-cover w-full h-full">
+                    </div>
+                    <div class="store-content">
+                        <h3 class="store-name">Studio</h3>
+                        <p class="store-description">A space for creators, innovators, and visionaries to bring ideas to life.</p>
+                        <a href="/studio" class="btn primary w-full text-center">Create With Us</a>
+                    </div>
+                </div>
+                
+                <!-- Fashion -->
+                <div class="store-card">
+                    <div class="store-image">
+                        <img src="/images/luxury-fashion-boutique-interior-clothes-racks.jpg" alt="Fashion" class="object-cover w-full h-full">
+                    </div>
+                    <div class="store-content">
+                        <h3 class="store-name">Fashion</h3>
+                        <p class="store-description">Curated luxury fashion and accessories for the modern individual.</p>
+                        <a href="/fashion" class="btn primary w-full text-center">Shop Collection</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section section-padding" style="background: var(--secondary);">
+        <div class="container">
+            <h2 class="section-title text-center">Why Choose OOA?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">★</div>
+                    <h3>Premium Quality</h3>
+                    <p>Exceptional service and quality across all our experiences</p>
+                </div>
+                <div class="feature-card text-center">
+                    <div class="feature-icon">✓</div>
+                    <h3>Easy Booking</h3>
+                    <p>Simple online booking and reservation system</p>
+                </div>
+                <div class="feature-card text-center">
+                    <div class="feature-icon">◈</div>
+                    <h3>Luxury Experience</h3>
+                    <p>Curated premium experiences for discerning clients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: var(--secondary); padding: 2rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <p>&copy; 2024 OOA Lifestyle Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        .hero {
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            color: #333; /* Darker text color */
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #444; /* Darker text color */
+        }
+        
+        .store-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .store-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .store-image {
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .store-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .store-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .store-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333; /* Darker text color */
+        }
+        
+        .store-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        
+        .features-section {
+            padding: 4rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.125rem;
+            }
+            
+            .grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - OOA</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../organisms/header') %>
+    
+    <main class="section-padding">
+        <div class="container">
+            <h1 class="section-title">Super Admin Dashboard</h1>
+            
+            <% if (success_message) { %>
+                <div class="alert success mb-8">
+                    <%= success_message %>
+                </div>
+            <% } %>
+            
+            <% if (error_message) { %>
+                <div class="alert error mb-8">
+                    <%= error_message %>
+                </div>
+            <% } %>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="card text-center">
+                    <h3 class="text-2xl font-bold"><%= stores.length %></h3>
+                    <p>Total Stores</p>
+                </div>
+                <div class="card text-center">
+                    <h3 class="text-2xl font-bold"><%= users.length %></h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="card text-center">
+                    <h3 class="text-2xl font-bold"><%= appointments.length %></h3>
+                    <p>Recent Appointments</p>
+                </div>
+                <div class="card text-center">
+                    <h3 class="text-2xl font-bold"><%= orders.length %></h3>
+                    <p>Recent Orders</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="card-title">Quick Actions</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="/admin/stores/new" class="btn primary text-center">Add New Store</a>
+                        <a href="/admin/products/new" class="btn primary text-center">Add New Product</a>
+                        <a href="/admin/stores" class="btn outline text-center">Manage Stores</a>
+                        <a href="/admin/products" class="btn outline text-center">Manage Products</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title mb-4">Recent Activity</h2>
+                    <div class="space-y-4">
+                        <% appointments.slice(0, 5).forEach(function(item) { %>
+                            <div class="border-b pb-4 last:border-b-0">
+                                <p class="font-medium">📅 <%= item.user_name %> - <%= item.store_name %></p>
+                                <p class="text-sm text-muted"><%= item.service_type %></p>
+                                <p class="text-sm"><%= item.appointment_date %> at <%= item.appointment_time %></p>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">All Stores</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <% stores.forEach(store => { %>
+                        <div class="store-card">
+                            <div class="store-content">
+                                <h3 class="store-name"><%= store.name %></h3>
+                                <p class="store-description"><%= store.description %></p>
+                                <p><strong>Slug:</strong> <%= store.slug %></p>
+                                <p><strong>Status:</strong> <%= store.is_active ? 'Active' : 'Inactive' %></p>
+                                <div class="flex gap-2 mt-4">
+                                    <a href="/<%= store.slug %>" class="btn outline small" target="_blank">View Store</a>
+                                    <a href="/store/<%= store.id %>/dashboard" class="btn primary small">Store Admin</a>
+                                    <a href="/admin/stores/<%= store.id %>/edit" class="btn outline small">Edit</a>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .alert {
+            padding: 1rem;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        .store-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+        }
+    </style>
+</body>
+</html>

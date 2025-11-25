@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Store - OOA Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../organisms/header') %>
+    
+    <main class="section-padding">
+        <div class="container">
+            <h1 class="section-title">Add New Store</h1>
+            
+            <% if (error_message) { %>
+                <div class="alert error">
+                    <%= error_message %>
+                </div>
+            <% } %>
+            
+            <div class="max-w-2xl mx-auto">
+                <form method="POST" action="/admin/stores" class="card p-8">
+                    <div class="form-group">
+                        <label class="form-label">Store Name</label>
+                        <input type="text" name="name" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Store Slug (URL)</label>
+                        <input type="text" name="slug" class="form-input" required>
+                        <small class="text-muted">This will be used in the URL: yoursite.com/[slug]</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-input" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Theme Color</label>
+                        <input type="color" name="theme_color" class="form-input" value="#000000">
+                    </div>
+                    
+                    <button type="submit" class="btn primary w-full">Create Store</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+    </style>
+</body>
+</html>

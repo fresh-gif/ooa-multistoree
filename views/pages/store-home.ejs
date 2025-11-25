@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= store.name %> - OOA Lifestyle Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../organisms/header', { stores: [] }) %>
+    
+    <!-- Dynamic Hero Section -->
+    <% if (store.slug !== 'fashion') { %>
+        <% 
+            let heroImage = '';
+            if (store.slug === 'restaurant') heroImage = '/images/restaurant-interior-luxury.jpg';
+            else if (store.slug === 'beauty') heroImage = '/images/luxury-spa-treatment-room-massage-aesthetic.jpg';
+            else if (store.slug === 'studio') heroImage = '/images/creative-studio-workspace-photography-lighting.jpg';
+            else if (store.slug === 'tech') heroImage = '/images/tech-store-gadgets.jpg';
+        %>
+        <section class="hero-section" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('<%= heroImage %>'); background-size: cover; background-position: center;">
+            <div class="hero-content">
+                <h1 class="hero-title" style="color: #333;"><%= store.name %></h1>
+                <p class="hero-subtitle" style="color: #444;"><%= store.description %></p>
+            </div>
+        </section>
+    <% } %>
+
+    <section class="section-padding">
+        <div class="container">
+            <% if (typeof success_message !== 'undefined' && success_message) { %>
+                <div class="alert success mb-8">
+                    <%= success_message %>
+                </div>
+            <% } %>
+
+            <% if (typeof error_message !== 'undefined' && error_message) { %>
+                <div class="alert error mb-8">
+                    <%= error_message %>
+                </div>
+            <% } %>
+
+            <!-- Store-specific content sections -->
+            <% if (store.slug === 'restaurant') { %>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <h2 class="section-title mb-6" style="color: #333;">A Culinary Journey</h2>
+                        <p class="text-lg text-muted mb-6 leading-relaxed" style="color: #555;">
+                            Welcome to our Restaurant, where tradition meets modern elegance. 
+                            Our chefs have curated a menu that celebrates the rich heritage of Nigerian cuisine, 
+                            blending authentic spices with contemporary techniques.
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#menu" class="btn primary rounded-full px-8">View Menu</a>
+                            <a href="/restaurant/book" class="btn outline rounded-full px-8">Book a Table</a>
+                        </div>
+                    </div>
+                    <div class="relative aspect-square overflow-hidden rounded-lg">
+                        <img src="/images/nigerian-jollof-rice-gourmet.jpg" alt="Gourmet Nigerian Jollof Rice" class="object-cover w-full h-full">
+                    </div>
+                </div>
+            <% } %>
+
+            <% if (store.slug === 'beauty') { %>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <h2 class="section-title mb-6" style="color: #333;">Holistic Wellness</h2>
+                        <p class="text-lg text-muted mb-6 leading-relaxed" style="color: #555;">
+                            Step into a world of tranquility at our Beauty & Spa. Our expert therapists use 
+                            premium organic products to deliver treatments that nourish your skin and calm your 
+                            mind.
+                        </p>
+                        <a href="/beauty/book" class="btn primary rounded-full px-8">Book Appointment</a>
+                    </div>
+                    <div class="relative aspect-square overflow-hidden rounded-lg">
+                        <img src="/images/spa-massage-relax.jpg" alt="Spa Treatment" class="object-cover w-full h-full">
+                    </div>
+                </div>
+            <% } %>
+
+            <% if (store.slug === 'studio') { %>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <h2 class="section-title mb-6" style="color: #333;">Create Without Limits</h2>
+                        <p class="text-lg text-muted mb-6 leading-relaxed" style="color: #555;">
+                            Our Studio is fully equipped with professional lighting, backdrops, and 
+                            workstations. Whether you're a photographer, designer, or digital artist, our 
+                            hub provides the perfect environment to bring your vision to life.
+                        </p>
+                        <a href="/studio/book" class="btn primary rounded-full px-8">Book Studio</a>
+                    </div>
+                    <div class="relative aspect-square overflow-hidden rounded-lg">
+                        <img src="/images/creative-studio-camera.jpg" alt="Creative Studio" class="object-cover w-full h-full">
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Fashion Store - No Hero, Direct to Catalogue -->
+            <% if (store.slug === 'fashion') { %>
+                <div class="text-center mb-12">
+                    <h1 class="section-title" style="color: #333;">Fashion Collection</h1>
+                    <p class="text-lg text-muted max-w-2xl mx-auto" style="color: #555;">
+                        Curated luxury fashion and accessories for the modern individual. 
+                        Shop our exclusive collection of premium styles.
+                    </p>
+                </div>
+            <% } %>
+
+            <!-- Tech Store - Services Focus -->
+            <% if (store.slug === 'tech') { %>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <h2 class="section-title mb-6" style="color: #333;">Professional Tech Services</h2>
+                        <p class="text-lg text-muted mb-6 leading-relaxed" style="color: #555;">
+                            From printing and copying to software installations, we provide comprehensive tech services 
+                            for individuals and businesses. Our expert technicians ensure your technology needs are met efficiently.
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#services" class="btn primary rounded-full px-8">View Services</a>
+                            <a href="tel:+1234567890" class="btn outline rounded-full px-8">Call for Support</a>
+                        </div>
+                    </div>
+                    <div class="relative aspect-square overflow-hidden rounded-lg">
+                        <img src="/images/tech-laptop-workspace.jpg" alt="Tech Services" class="object-cover w-full h-full">
+                    </div>
+                </div>
+
+                <!-- Tech Services Grid -->
+                <h2 class="section-title text-center mb-12" id="services" style="color: #333;">Our Tech Services</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="service-card">
+                        <div class="service-icon">🖨️</div>
+                        <h3>Printing Services</h3>
+                        <p>High-quality color and black & white printing for documents and photos</p>
+                        <p class="service-price">From $0.25/page</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">📄</div>
+                        <h3>Copying Services</h3>
+                        <p>Fast and reliable document copying in various sizes and formats</p>
+                        <p class="service-price">From $0.15/copy</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">💿</div>
+                        <h3>Software Installation</h3>
+                        <p>Professional software installation and configuration services</p>
+                        <p class="service-price">From $60</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">🛡️</div>
+                        <h3>Virus Removal</h3>
+                        <p>Complete virus and malware removal and system protection</p>
+                        <p class="service-price">From $89</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">💾</div>
+                        <h3>Data Recovery</h3>
+                        <p>Professional data recovery from damaged devices and drives</p>
+                        <p class="service-price">From $150</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">🔧</div>
+                        <h3>IT Support</h3>
+                        <p>Comprehensive IT support and troubleshooting for businesses</p>
+                        <p class="service-price">From $80/hour</p>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Products/Services Grid -->
+            <% if (store.slug !== 'tech') { %>
+                <h2 class="section-title text-center mb-12" id="menu" style="color: #333;">
+                    <% if (store.slug === 'restaurant') { %>Our Menu<% } %>
+                    <% if (store.slug === 'beauty') { %>Our Services<% } %>
+                    <% if (store.slug === 'studio') { %>Studio Spaces<% } %>
+                    <% if (store.slug === 'fashion') { %>Collection<% } %>
+                </h2>
+
+                <% if (typeof products !== 'undefined' && products.length > 0) { %>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <% products.forEach(function(product) { %>
+                            <%- include('../molecules/product-card', { product: product, store: store }) %>
+                        <% }); %>
+                    </div>
+                <% } else { %>
+                    <div class="text-center py-12">
+                        <p class="text-muted" style="color: #666;">No <%= store.slug === 'fashion' ? 'products' : 'services' %> available at the moment.</p>
+                    </div>
+                <% } %>
+            <% } %>
+        </div>
+    </section>
+
+    <footer style="background: var(--secondary); padding: 2rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <p style="color: #333;">&copy; 2024 OOA Lifestyle Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        .alert {
+            padding: 1rem;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        
+        /* Modern elegant hero section */
+        .hero-section {
+            color: #333 !important;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            color: #333;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #444;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            color: #333;
+        }
+
+        /* Tech Services Styles */
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .service-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .service-price {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.125rem;
+        }
+
+        .text-muted {
+            color: #555 !important;
+        }
+    </style>
+</body>
+</html>

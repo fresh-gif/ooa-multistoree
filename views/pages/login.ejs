@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - OOA</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form">
+            <h1>OOA Admin Login</h1>
+            
+            <% if (typeof error !== 'undefined') { %>
+                <div class="alert error mb-4">
+                    <%= error %>
+                </div>
+            <% } %>
+            
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-input" required 
+                           value="<%= typeof email !== 'undefined' ? email : 'admin@ooa.com' %>">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-input" required 
+                           placeholder="Enter any password for demo">
+                </div>
+                <button type="submit" class="btn primary w-full">Login</button>
+            </form>
+            
+            <div class="login-accounts mt-6 p-4 bg-gray-50 rounded-lg">
+                <h3 class="font-medium mb-2">Demo Admin Accounts:</h3>
+                <div class="space-y-2 text-sm">
+                    <p><strong>Super Admin:</strong> admin@ooa.com (any password)</p>
+                    <p><strong>Restaurant Admin:</strong> restaurant@ooa.com</p>
+                    <p><strong>Beauty & Spa Admin:</strong> beauty@ooa.com</p>
+                    <p><strong>Studio Admin:</strong> studio@ooa.com</p>
+                    <p><strong>Fashion Admin:</strong> fashion@ooa.com</p>
+                    <p><strong>Tech Services Admin:</strong> tech@ooa.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--background);
+        }
+        .login-form {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-form h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-family: 'Playfair Display', serif;
+            color: #333;
+        }
+        .alert {
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #333;
+        }
+        .btn.primary {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn.primary:hover {
+            background: #555;
+        }
+        .login-accounts {
+            border: 1px solid #e5e5e5;
+        }
+        .login-accounts h3 {
+            color: #333;
+        }
+        .login-accounts p {
+            color: #666;
+            margin: 0;
+        }
+    </style>
+</body>
+</html>

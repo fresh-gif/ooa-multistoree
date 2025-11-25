@@ -1,0 +1,125 @@
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3 class="footer-title">OOA Lifestyle Hub</h3>
+            <p class="footer-description">
+                A curated collection of premium experiences in dining, beauty, and creative spaces.
+            </p>
+        </div>
+        
+        <div class="footer-section">
+            <h4 class="footer-subtitle">Our Stores</h4>
+            <ul class="footer-links">
+                <li><a href="/restaurant" class="footer-link">OOA Restaurant</a></li>
+                <li><a href="/beauty" class="footer-link">OOA Beauty & Spa</a></li>
+                <li><a href="/studio" class="footer-link">OOA Studio</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4 class="footer-subtitle">Connect</h4>
+            <ul class="footer-links">
+                <li><a href="#" class="footer-link">Instagram</a></li>
+                <li><a href="#" class="footer-link">Twitter</a></li>
+                <li><a href="#" class="footer-link">Contact Us</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4 class="footer-subtitle">Admin</h4>
+            <ul class="footer-links">
+                <% if (user) { %>
+                    <li><a href="/admin/dashboard" class="footer-link">Admin Dashboard</a></li>
+                    <li><a href="/logout" class="footer-link">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login" class="footer-link">Admin Login</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2024 OOA Lifestyle Hub. All rights reserved.</p>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        background: var(--secondary);
+        padding: 3rem 0 1rem;
+        margin-top: 4rem;
+    }
+    
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--spacing);
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 2rem;
+    }
+    
+    .footer-section {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .footer-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        font-family: 'Playfair Display', serif;
+    }
+    
+    .footer-subtitle {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .footer-description {
+        color: var(--muted-foreground);
+        line-height: 1.6;
+    }
+    
+    .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .footer-links li {
+        margin-bottom: 0.5rem;
+    }
+    
+    .footer-link {
+        color: var(--muted-foreground);
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+    
+    .footer-link:hover {
+        color: var(--foreground);
+    }
+    
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 2rem auto 0;
+        padding: 1rem var(--spacing);
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted-foreground);
+        font-size: 0.875rem;
+    }
+    
+    @media (max-width: 768px) {
+        .footer-content {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .footer-section {
+            text-align: center;
+        }
+    }
+</style>

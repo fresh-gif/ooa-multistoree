@@ -1,0 +1,5 @@
+<button class="btn <%= typeof type !== 'undefined' ? type : 'primary' %> <%= typeof cls !== 'undefined' ? cls : '' %>" 
+        <% if (typeof action !== 'undefined' && action) { %>onclick="<%= action %>"<% } %>
+        type="<%= typeof buttonType !== 'undefined' ? buttonType : 'button' %>">
+    <%= typeof label !== 'undefined' ? label : 'Button' %>
+</button>

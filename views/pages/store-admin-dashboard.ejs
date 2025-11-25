@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= store.name %> Admin - OOA</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../organisms/header') %>
+    
+    <main class="section-padding">
+        <div class="container">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="section-title"><%= store.name %> Admin Dashboard</h1>
+                <div class="flex gap-4">
+                    <a href="/<%= store.slug %>" target="_blank" class="btn outline">View Store</a>
+                    <a href="/store/<%= store.id %>/products" class="btn primary">Manage Products</a>
+                </div>
+            </div>
+            
+            <% if (success_message) { %>
+                <div class="alert success mb-8">
+                    <%= success_message %>
+                </div>
+            <% } %>
+            
+            <% if (error_message) { %>
+                <div class="alert error mb-8">
+                    <%= error_message %>
+                </div>
+            <% } %>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="card text-center">
+                    <h3 class="text-2xl font-bold"><%= products.length %></h3>
+                    <p>Products/Services</p>
+                </div>
+                <div class="card text-center">
+                    <h3 class="text-2xl font-bold"><%= appointments.length %></h3>
+                    <p>Appointments</p>
+                </div>
+                <div class="card text-center">
+                    <h3 class="text-2xl font-bold"><%= orders.length %></h3>
+                    <p>Orders</p>
+                </div>
+                <div class="card text-center">
+                    <h3 class="text-2xl font-bold">$<%= totalRevenue.toFixed(2) %></h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Products Management -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="card-title">Recent Products</h2>
+                        <a href="/store/<%= store.id %>/products/new" class="btn primary small">Add New</a>
+                    </div>
+                    <div class="space-y-4">
+                        <% if (products.length > 0) { %>
+                            <% products.slice(0, 5).forEach(function(product) { %>
+                                <div class="border-b pb-4 last:border-b-0">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-medium"><%= product.name %></h4>
+                                            <p class="text-muted">$<%= product.price %></p>
+                                            <% if (product.category) { %>
+                                                <p class="text-sm text-muted"><%= product.category %></p>
+                                            <% } %>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <a href="/store/<%= store.id %>/products/<%= product.id %>/edit" class="btn outline small">Edit</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        <% } else { %>
+                            <p class="text-muted text-center py-4">No products yet. <a href="/store/<%= store.id %>/products/new" class="text-blue-600">Add your first product</a></p>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Appointments/Orders -->
+                <div class="card">
+                    <h2 class="card-title mb-4">
+                        <% if (store.slug === 'beauty' || store.slug === 'studio') { %>
+                            Recent Appointments
+                        <% } else { %>
+                            Recent Orders
+                        <% } %>
+                    </h2>
+                    <div class="space-y-4">
+                        <% if (store.slug === 'beauty' || store.slug === 'studio') { %>
+                            <% if (appointments.length > 0) { %>
+                                <% appointments.slice(0, 5).forEach(function(appointment) { %>
+                                    <div class="border-b pb-4 last:border-b-0">
+                                        <h4 class="font-medium"><%= appointment.user_name %></h4>
+                                        <p class="text-sm text-muted"><%= appointment.service_type %></p>
+                                        <p class="text-sm"><%= appointment.appointment_date %> at <%= appointment.appointment_time %></p>
+                                        <span class="status <%= appointment.status %>"><%= appointment.status %></span>
+                                    </div>
+                                <% }); %>
+                            <% } else { %>
+                                <p class="text-muted text-center py-4">No appointments yet.</p>
+                            <% } %>
+                        <% } else { %>
+                            <% if (orders.length > 0) { %>
+                                <% orders.slice(0, 5).forEach(function(order) { %>
+                                    <div class="border-b pb-4 last:border-b-0">
+                                        <h4 class="font-medium"><%= order.user_name %></h4>
+                                        <p class="text-sm text-muted">$<%= order.total_amount %></p>
+                                        <p class="text-sm"><%= order.order_status %></p>
+                                    </div>
+                                <% }); %>
+                            <% } else { %>
+                                <p class="text-muted text-center py-4">No orders yet.</p>
+                            <% } %>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .alert {
+            padding: 1rem;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        .status {
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        .status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .status.confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status.completed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+    </style>
+</body>
+</html>

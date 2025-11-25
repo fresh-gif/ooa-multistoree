@@ -1,0 +1,225 @@
+<div class="card product-card group">
+    <div class="card-image">
+        <img src="<%= getProductImage(product) %>" 
+             alt="<%= product.name %>" 
+             class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+             onerror="this.onerror=null; this.src='/images/placeholder.jpg';">
+    </div>
+    <div class="card-content">
+        <h3 class="card-title"><%= product.name %></h3>
+        <p class="card-description"><%= product.description %></p>
+        
+        <div class="card-meta">
+            <% if (product.duration && product.duration !== 'null') { %>
+                <span class="duration"><%= product.duration %></span>
+            <% } %>
+            <span class="price">$<%= parseFloat(product.price).toFixed(2) %></span>
+        </div>
+        
+        <!-- Dynamic Action Buttons based on store type -->
+        <% if (store.slug === 'restaurant') { %>
+            <div class="space-y-2">
+                <a href="<%= product.external_link || 'https://www.ubereats.com' %>" 
+                   target="_blank" 
+                   class="btn primary w-full text-center">
+                    Order on Uber Eats
+                </a>
+                <a href="<%= product.external_link || 'https://www.mrdfood.com' %>" 
+                   target="_blank" 
+                   class="btn outline w-full text-center">
+                    Order on Mr D
+                </a>
+            </div>
+            
+        <% } else if (store.slug === 'fashion') { %>
+            <a href="<%= product.external_link || 'https://shopify.com' %>" 
+               target="_blank" 
+               class="btn primary w-full text-center">
+                Shop Now
+            </a>
+            
+        <% } else if (store.slug === 'beauty') { %>
+            <a href="/<%= store.slug %>/book?service=<%= product.id %>" 
+               class="btn primary w-full text-center">
+                Book Appointment
+            </a>
+            
+        <% } else if (store.slug === 'studio') { %>
+            <a href="/<%= store.slug %>/book?studio=<%= product.id %>" 
+               class="btn primary w-full text-center">
+                Book Studio
+            </a>
+            
+        <% } else if (store.slug === 'tech') { %>
+            <div class="flex gap-2">
+                <a href="tel:+1234567890" class="btn primary flex-1 text-center">
+                    Call to Book
+                </a>
+                <a href="mailto:tech@ooa.com?subject=Service Inquiry: <%= product.name %>" class="btn outline flex-1 text-center">
+                    Email Inquiry
+                </a>
+            </div>
+            
+        <% } else { %>
+            <button class="btn primary w-full text-center">
+                Learn More
+            </button>
+        <% } %>
+        
+        <!-- Additional info for specific store types -->
+        <% if (store.slug === 'beauty' && product.duration) { %>
+            <div class="mt-3 pt-3 border-t border-gray-100">
+                <p class="text-sm text-muted-foreground text-center">
+                    <%= product.duration %> session
+                </p>
+            </div>
+        <% } %>
+        
+        <% if (store.slug === 'studio' && product.duration) { %>
+            <div class="mt-3 pt-3 border-t border-gray-100">
+                <p class="text-sm text-muted-foreground text-center">
+                    <%= product.duration %>
+                </p>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<style>
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.card-image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: #f8f8f8;
+    position: relative;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+    line-height: 1.4;
+}
+
+.card-description {
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.duration {
+    font-size: 0.875rem;
+    color: #666;
+    background: #f8f8f8;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+}
+
+.btn.primary {
+    background: #333;
+    color: white;
+    border-color: #333;
+}
+
+.btn.primary:hover {
+    background: #555;
+    border-color: #555;
+    transform: translateY(-1px);
+}
+
+.btn.outline {
+    background: transparent;
+    color: #333;
+    border-color: #333;
+}
+
+.btn.outline:hover {
+    background: #333;
+    color: white;
+}
+
+.btn.w-full {
+    width: 100%;
+}
+
+.btn.small {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .card-content {
+        padding: 1.25rem;
+    }
+    
+    .card-title {
+        font-size: 1.125rem;
+    }
+    
+    .card-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+    
+    .price {
+        font-size: 1.125rem;
+    }
+}
+</style>
